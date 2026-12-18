@@ -1,34 +1,33 @@
 import { motion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { scrollToId } from '../lib/scroll'
-import { Mark } from './Logo'
+import { Mark, Sparkle } from './Logo'
 
-const EXPLORE = [
+const LINKS = [
   { id: 'collection', label: 'Collection' },
-  { id: 'rarity', label: 'Rarity & odds' },
   { id: 'specimen', label: 'In 3D' },
-  { id: 'faq', label: 'FAQ' },
+  { id: 'drop', label: 'The drop' },
 ]
 
 export function Footer() {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['40%', '0%'])
+  const y = useTransform(scrollYProgress, [0, 1], ['35%', '0%'])
+  const o = useTransform(scrollYProgress, [0.2, 1], [0, 1])
 
   return (
-    <footer className="footer dark" ref={ref}>
+    <footer className="footer" ref={ref}>
       <div className="container footer__top">
         <div className="footer__brand">
-          <Mark size={28} />
+          <Mark width={92} />
           <p>
             Collectible buckles for your laces.
             <br />
             <span className="muted">All buckles, no belts.</span>
           </p>
         </div>
-        <nav className="footer__col" aria-label="Explore">
-          <span className="mono muted">Explore</span>
-          {EXPLORE.map((l) => (
+        <nav className="footer__links" aria-label="Footer">
+          {LINKS.map((l) => (
             <a
               key={l.id}
               href={`#${l.id}`}
@@ -40,32 +39,22 @@ export function Footer() {
               {l.label}
             </a>
           ))}
-        </nav>
-        <nav className="footer__col" aria-label="Follow">
-          <span className="mono muted">Follow</span>
           <a href="https://instagram.com" target="_blank" rel="noreferrer">
             Instagram
           </a>
           <a href="https://tiktok.com" target="_blank" rel="noreferrer">
             TikTok
           </a>
-          <a
-            href="#drop"
-            onClick={(e) => {
-              e.preventDefault()
-              scrollToId('drop')
-            }}
-          >
-            Drop list
-          </a>
         </nav>
       </div>
       <div className="footer__word" aria-hidden="true">
-        <motion.span style={{ y }}>BUHKEL</motion.span>
+        <motion.span style={{ y, opacity: o }}>BUHKEL</motion.span>
       </div>
-      <div className="container footer__bottom mono muted">
+      <div className="container footer__bottom mono">
         <span>© {new Date().getFullYear()} Buhkel</span>
-        <span>Series 01 · Made for laces</span>
+        <span className="footer__made">
+          <Sparkle size={9} /> Series 01
+        </span>
       </div>
     </footer>
   )

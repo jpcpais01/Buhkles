@@ -87,10 +87,10 @@ export function BuckleModal({ buckle, onClose, onChange, onView3D }: Props) {
                 </div>
                 <div className="modal__info">
                   <div className="modal__top">
-                    <span className="mono muted">No. {padNo(buckle.no)} · Series 01</span>
+                    <span className="mono muted">{padNo(buckle.no)} · Series 01</span>
                     <RarityPill id={buckle.rarity} />
                   </div>
-                  <h2 id="modal-title" className="modal__title serif">
+                  <h2 id="modal-title" className="modal__title chrome-text">
                     {buckle.name}
                   </h2>
                   <p className="modal__tagline">{buckle.tagline}</p>
@@ -112,7 +112,7 @@ export function BuckleModal({ buckle, onClose, onChange, onView3D }: Props) {
                     </div>
                   </dl>
                   {buckle.model && (
-                    <button className="btn btn--light" onClick={() => onView3D(buckle)}>
+                    <button className="btn btn--chrome" onClick={() => onView3D(buckle)}>
                       View in 3D <Arrow />
                     </button>
                   )}

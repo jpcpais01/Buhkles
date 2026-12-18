@@ -17,19 +17,31 @@ export function Cursor() {
     const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
     setEnabled(mq.matches)
     if (!mq.matches) return
-    const move = (e: PointerEvent) => {
-      x.set(e.clientX)
-      y.set(e.clientY)
-      const el = (e.target as Element | null)?.closest?.('[data-cursor]')
+    let lx = -1
+    let ly = -1
+    const pick = (target: Element | null) => {
+      const el = target?.closest?.('[data-cursor]')
       setLabel(el ? el.getAttribute('data-cursor') : null)
+    }
+    const move = (e: PointerEvent) => {
+      lx = e.clientX
+      ly = e.clientY
+      x.set(lx)
+      y.set(ly)
+      pick(e.target as Element | null)
+    }
+    const scroll = () => {
+      if (lx >= 0) pick(document.elementFromPoint(lx, ly))
     }
     const leave = () => setLabel(null)
     window.addEventListener('pointermove', move, { passive: true })
     window.addEventListener('pointerdown', leave, { passive: true })
+    window.addEventListener('scroll', scroll, { passive: true })
     document.addEventListener('pointerleave', leave)
     return () => {
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerdown', leave)
+      window.removeEventListener('scroll', scroll)
       document.removeEventListener('pointerleave', leave)
     }
   }, [x, y])

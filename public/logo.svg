@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 132" >
+<defs>
+<linearGradient id="l-holo" x1="0" y1="0" x2="240" y2="132" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#4ad8ff"/><stop offset=".14" stop-color="#3d63ff"/><stop offset=".3" stop-color="#8a5bff"/>
+<stop offset=".44" stop-color="#ff6ec7"/><stop offset=".55" stop-color="#ffd38a"/><stop offset=".66" stop-color="#5dffd6"/>
+<stop offset=".8" stop-color="#3f7bff"/><stop offset=".92" stop-color="#b46bff"/><stop offset="1" stop-color="#ff8fd8"/></linearGradient>
+<radialGradient id="l-hot" cx="150" cy="30" r="90" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="l-glare" x1="0" y1="0" x2="240" y2="80" gradientUnits="userSpaceOnUse">
+<stop offset=".18" stop-color="#fff" stop-opacity="0"/><stop offset=".26" stop-color="#fff" stop-opacity=".7"/>
+<stop offset=".31" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+<stop offset=".66" stop-color="#fff" stop-opacity=".45"/><stop offset=".73" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="l-depth" x1="0" y1="0" x2="0" y2="132" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+<stop offset="1" stop-color="#20195e" stop-opacity=".45"/></linearGradient>
+<linearGradient id="l-chrome" x1="0" y1="21" x2="0" y2="95" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#dfe2e8"/><stop offset=".5" stop-color="#5a5f6b"/>
+<stop offset=".58" stop-color="#f1f2f5"/><stop offset="1" stop-color="#8f95a1"/></linearGradient>
+<linearGradient id="l-bar" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#9fdcff"/><stop offset=".35" stop-color="#fff"/><stop offset=".65" stop-color="#b5c4ff"/><stop offset="1" stop-color="#7f8cff"/></linearGradient>
+<linearGradient id="l-prong" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c5d3ff"/><stop offset="1" stop-color="#7c86c9"/></linearGradient>
+<clipPath id="l-clip"><path fill-rule="evenodd" clip-rule="evenodd" d="M124 14 L212 14 Q228 14 228 30 L228 104 Q228 110 224 114 L214 123 Q210 126 204 126 L96 126 C76 127 56 127 40 124 C50 118 58 114 66 112 C44 116 20 116 4 108 C24 100 40 86 64 82 C40 82 22 78 12 66 C28 60 46 54 66 52 C38 52 16 44 6 26 C28 32 58 32 86 28 C70 26 56 18 46 3 C70 10 98 14 124 14 Z M118 40 H190 Q197 40 197 47 V92 Q197 99 190 99 H118 Q111 99 111 92 V47 Q111 40 118 40 Z"/></clipPath>
+</defs>
+<g clip-path="url(#l-clip)">
+<rect width="240" height="132" fill="url(#l-holo)"/>
+<rect width="240" height="132" fill="url(#l-hot)"/>
+<rect width="240" height="132" fill="url(#l-glare)"/>
+<rect width="240" height="132" fill="url(#l-depth)"/>
+</g>
+<path fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".8" d="M124 14 L212 14 Q228 14 228 30 L228 104 Q228 110 224 114 L214 123 Q210 126 204 126 L96 126 C76 127 56 127 40 124 C50 118 58 114 66 112 C44 116 20 116 4 108 C24 100 40 86 64 82 C40 82 22 78 12 66 C28 60 46 54 66 52 C38 52 16 44 6 26 C28 32 58 32 86 28 C70 26 56 18 46 3 C70 10 98 14 124 14 Z M118 40 H190 Q197 40 197 47 V92 Q197 99 190 99 H118 Q111 99 111 92 V47 Q111 40 118 40 Z"/>
+<rect x="114" y="56.5" width="84" height="8" rx="4" fill="url(#l-prong)"/>
+<rect x="106.5" y="36" width="10" height="67" rx="5" fill="url(#l-bar)"/>
+<path d="M106.5 55.5h10M106.5 65.5h10" stroke="#6f7bd6" stroke-opacity=".6" stroke-width="1"/>
+<path d="M203 21 Q206.2 57.8 235 61 Q206.2 64.2 203 95 Q199.8 64.2 163 61 Q199.8 57.8 203 21 Z" fill="url(#l-chrome)"/>
+<path d="M203 21 Q204.60 39.40 212.60 49.40 L203 61 Z" fill="#14161c" fill-opacity=".55"/><path d="M235 61 Q220.60 62.60 212.60 71.10 L203 61 Z" fill="#14161c" fill-opacity=".55"/><path d="M203 95 Q201.40 79.60 191.40 71.10 L203 61 Z" fill="#14161c" fill-opacity=".55"/><path d="M163 61 Q181.40 59.40 191.40 49.40 L203 61 Z" fill="#14161c" fill-opacity=".55"/><path d="M203 21 Q201.40 39.40 191.40 49.40 L203 61 Z" fill="#fff" fill-opacity=".55"/><path d="M163 61 Q181.40 62.60 191.40 71.10 L203 61 Z" fill="#fff" fill-opacity=".55"/>
+<path d="M203 21 Q206.2 57.8 235 61 Q206.2 64.2 203 95 Q199.8 64.2 163 61 Q199.8 57.8 203 21 Z" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".5"/>
+</svg>

@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { AnimatePresence, motion } from 'motion/react'
 import { Suspense, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import * as THREE from 'three'
-import { BUCKLES, RARITY, imageOf, oneIn, padNo, pullRate, type Buckle } from '../data/buckles'
+import { BUCKLES, imageOf, oneIn, padNo, pullRate, type Buckle } from '../data/buckles'
 import { BuckleModel, MODELS, type Finish } from '../three/BuckleModel'
 import { Stage, useLayout } from '../three/Stage'
 import { Studio } from '../three/Studio'
@@ -57,7 +57,6 @@ export function Specimen({ which, setWhich }: { which: SpecimenId; setWhich: (w:
   const { state, bind } = useDragTurn(0.011)
   const [warm, setWarm] = useState(false)
   const b = ENTRIES[which].buckle
-  const r = RARITY[b.rarity]
 
   useEffect(() => {
     // the second model is only fetched once someone gets close to this section
@@ -78,10 +77,10 @@ export function Specimen({ which, setWhich }: { which: SpecimenId; setWhich: (w:
   }, [])
 
   return (
-    <section className="specimen dark" id="specimen">
+    <section className="specimen" id="specimen">
       <div className="container specimen__layout">
         <div className="specimen__stage" data-cursor="Drag" {...bind}>
-          <div className="specimen__bgno serif" aria-hidden="true">
+          <div className="specimen__bgno" aria-hidden="true">
             <AnimatePresence mode="wait">
               <motion.span
                 key={which}
@@ -106,14 +105,12 @@ export function Specimen({ which, setWhich }: { which: SpecimenId; setWhich: (w:
         </div>
 
         <div className="specimen__info">
-          <Eyebrow>
-            <span className="mono">04</span> Specimen
-          </Eyebrow>
+          <Eyebrow>Specimen</Eyebrow>
           <Title className="h2" text={'Hold it up\nto the *light.*'} />
           <Reveal>
             <p className="lead">
-              Every piece is sculpted, painted and finished like a tiny piece of design furniture. Turn it
-              over, look closer. The details are the point.
+              Sculpted, finished and polished like jewellery. Turn it in the light and look closer. The details
+              are the point.
             </p>
           </Reveal>
 
@@ -170,9 +167,7 @@ export function Specimen({ which, setWhich }: { which: SpecimenId; setWhich: (w:
                     {pullRate(b).toFixed(pullRate(b) < 1 ? 1 : 0)}% <span className="muted">· 1 in {oneIn(b)} boxes</span>
                   </dd>
                 </div>
-                <p className="spec__note" style={{ ['--c' as string]: r.color }}>
-                  “{b.tagline}”
-                </p>
+                <p className="spec__note">{b.tagline}</p>
               </motion.dl>
             </AnimatePresence>
           </Reveal>

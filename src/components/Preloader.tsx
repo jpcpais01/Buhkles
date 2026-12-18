@@ -5,31 +5,34 @@ import { lockScroll } from '../lib/scroll'
 import { Mark } from './Logo'
 import { EASE } from './Motion'
 
-const MIN_MS = 1400
+const MIN_MS = 1900
 const MAX_MS = 9000
 
 export function Preloader({ onDone }: { onDone: () => void }) {
   const { progress, active } = useProgress()
   const [shown, setShown] = useState(0)
   const [done, setDone] = useState(false)
-  const start = useRef(performance.now())
+  const start = useRef(0)
   const target = useRef(0)
   const finished = useRef(false)
-  target.current = progress
 
   useEffect(() => {
+    target.current = progress
+  }, [progress])
+
+  useEffect(() => {
+    start.current = performance.now()
     lockScroll(true)
     window.scrollTo(0, 0)
   }, [])
 
-  // ease the visible counter towards real progress (and to 100 on timeout)
+  // ease the visible number towards real progress (and to 100 on timeout)
   useEffect(() => {
     let raf = 0
     const tick = () => {
       if (finished.current) return
       const elapsed = performance.now() - start.current
       const goal = elapsed > MAX_MS ? 100 : target.current
-      // never sit at 0: creep a bit while the first bytes arrive
       const creep = Math.min(elapsed / MIN_MS, 1) * 18
       setShown((s) => {
         const next = s + (Math.max(goal, creep) - s) * 0.08
@@ -42,15 +45,17 @@ export function Preloader({ onDone }: { onDone: () => void }) {
   }, [])
 
   useEffect(() => {
-    const elapsed = performance.now() - start.current
     if (shown >= 100 && !active && !done) {
-      const wait = Math.max(0, MIN_MS - elapsed) + 250
-      const id = setTimeout(() => {
-        finished.current = true
-        setDone(true)
-        lockScroll(false)
-        onDone()
-      }, wait)
+      const elapsed = performance.now() - start.current
+      const id = setTimeout(
+        () => {
+          finished.current = true
+          setDone(true)
+          lockScroll(false)
+          onDone()
+        },
+        Math.max(0, MIN_MS - elapsed) + 200,
+      )
       return () => clearTimeout(id)
     }
   }, [shown, active, done, onDone])
@@ -60,44 +65,32 @@ export function Preloader({ onDone }: { onDone: () => void }) {
       {!done && (
         <motion.div
           className="preloader"
-          initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-          exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
-          transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.35 }}
           aria-live="polite"
           aria-label="Loading"
         >
           <motion.div
             className="preloader__inner"
-            exit={{ y: -60, opacity: 0 }}
+            exit={{ scale: 1.12, opacity: 0, filter: 'blur(12px)' }}
             transition={{ duration: 0.8, ease: EASE }}
           >
+            <span className="preloader__glow" aria-hidden="true" />
             <motion.div
               className="preloader__mark"
-              initial={{ scale: 0.6, opacity: 0, rotate: -20 }}
-              animate={{ scale: 1, opacity: 1, rotate: 0 }}
-              transition={{ duration: 1, ease: EASE }}
+              initial={{ clipPath: 'inset(-20% 100% -20% -20%)', opacity: 0 }}
+              animate={{ clipPath: 'inset(-20% -20% -20% -20%)', opacity: 1 }}
+              transition={{ duration: 1.4, ease: [0.65, 0, 0.35, 1] }}
             >
-              <Mark size={56} />
+              <Mark width="100%" />
+              <span className="preloader__flash" aria-hidden="true" />
             </motion.div>
-            <div className="preloader__word">
-              {'BUHKEL'.split('').map((c, i) => (
-                <span className="t-mask" key={i}>
-                  <motion.span
-                    initial={{ y: '110%' }}
-                    animate={{ y: '0%' }}
-                    transition={{ duration: 0.9, ease: EASE, delay: 0.15 + i * 0.06 }}
-                  >
-                    {c}
-                  </motion.span>
-                </span>
-              ))}
+            <div className="preloader__meta">
+              <span className="preloader__word">BUHKEL</span>
+              <span className="mono">{String(Math.round(shown)).padStart(3, '0')}</span>
             </div>
             <div className="preloader__bar">
               <span style={{ transform: `scaleX(${shown / 100})` }} />
-            </div>
-            <div className="preloader__meta">
-              <span>Series 01</span>
-              <span className="mono">{String(Math.round(shown)).padStart(3, '0')}</span>
             </div>
           </motion.div>
         </motion.div>

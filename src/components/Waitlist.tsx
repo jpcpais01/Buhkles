@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useState, type FormEvent } from 'react'
 import { Arrow } from './Hero'
-import { EASE, Eyebrow, Reveal, Title } from './Motion'
+import { Mark } from './Logo'
+import { EASE, Reveal, Title } from './Motion'
 
 /**
  * Set VITE_WAITLIST_ENDPOINT (e.g. a Formspree, Loops or Resend form URL)
@@ -42,23 +43,25 @@ export function Waitlist() {
 
   return (
     <section className="drop" id="drop">
-      <div className="drop__blobs" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
+      <div className="drop__halo" aria-hidden="true" />
       <div className="container drop__inner">
-        <Eyebrow>
-          <span className="mono">05</span> The drop
-        </Eyebrow>
+        <motion.div
+          className="drop__mark"
+          initial={{ opacity: 0, y: 30, rotateX: 40, filter: 'blur(10px)' }}
+          whileInView={{ opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)' }}
+          viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+          transition={{ duration: 1.4, ease: EASE }}
+        >
+          <Mark width="100%" />
+        </motion.div>
         <Title className="h1" text={'Series 01 drops *soon.*'} />
         <Reveal>
           <p className="lead">
-            Boxes are limited and the Legendaries are numbered. Get on the list and we will tell you before
-            anyone else. No spam, just the drop.
+            Boxes are limited and the Legendaries are numbered. Get on the list and hear about it before anyone
+            else.
           </p>
         </Reveal>
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="drop__formwrap">
           <AnimatePresence mode="wait">
             {status === 'done' ? (
               <motion.div
@@ -74,10 +77,10 @@ export function Waitlist() {
                     <path d="M3.5 9.5 7.5 13 14.5 5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                <div>
+                <span>
                   <strong>You are on the list.</strong>
                   <span>We will email {email} before the boxes go live.</span>
-                </div>
+                </span>
               </motion.div>
             ) : (
               <motion.form
@@ -104,7 +107,7 @@ export function Waitlist() {
                   aria-invalid={status === 'error'}
                   aria-describedby="email-msg"
                 />
-                <button className="btn btn--light" type="submit" disabled={status === 'sending'}>
+                <button className="btn btn--chrome" type="submit" disabled={status === 'sending'}>
                   {status === 'sending' ? 'Joining…' : 'Join the drop'}
                   <Arrow />
                 </button>
@@ -112,7 +115,7 @@ export function Waitlist() {
             )}
           </AnimatePresence>
           <p id="email-msg" className={`drop__msg ${status === 'error' ? 'is-error' : ''}`} aria-live="polite">
-            {status === 'error' ? 'That email does not look quite right. Try again?' : 'One email when it drops. Unsubscribe any time.'}
+            {status === 'error' ? 'That email does not look right. Try again?' : 'One email when it drops. Nothing else.'}
           </p>
         </Reveal>
       </div>

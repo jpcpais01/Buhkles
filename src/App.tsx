@@ -2,14 +2,10 @@ import { useCallback, useState } from 'react'
 import { BuckleModal } from './components/BuckleModal'
 import { Collection } from './components/Collection'
 import { Cursor } from './components/Cursor'
-import { Faq } from './components/Faq'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
-import { Manifesto } from './components/Manifesto'
-import { Marquee } from './components/Marquee'
 import { Nav } from './components/Nav'
 import { Preloader } from './components/Preloader'
-import { RaritySection } from './components/Rarity'
 import { Specimen, type SpecimenId } from './components/Specimen'
 import { Waitlist } from './components/Waitlist'
 import type { Buckle } from './data/buckles'
@@ -37,13 +33,9 @@ export default function App() {
       <Nav ready={ready} />
       <main>
         <Hero ready={ready} />
-        <Marquee onOpen={setActive} />
-        <Manifesto />
-        <RaritySection onOpen={setActive} />
         <Collection onOpen={setActive} />
         <Specimen which={specimen} setWhich={setSpecimen} />
         <Waitlist />
-        <Faq />
       </main>
       <Footer />
       <BuckleModal buckle={active} onClose={close} onChange={setActive} onView3D={view3D} />

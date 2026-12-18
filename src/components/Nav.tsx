@@ -6,9 +6,8 @@ import { EASE } from './Motion'
 
 const LINKS = [
   { id: 'collection', label: 'Collection' },
-  { id: 'rarity', label: 'Rarity' },
   { id: 'specimen', label: 'In 3D' },
-  { id: 'faq', label: 'FAQ' },
+  { id: 'drop', label: 'The drop' },
 ]
 
 export function Nav({ ready }: { ready: boolean }) {
@@ -20,7 +19,7 @@ export function Nav({ ready }: { ready: boolean }) {
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0
     setScrolled(y > 40)
-    setHidden(y > 600 && y > prev + 2)
+    if (y > 700 && y > prev + 2) setHidden(true)
     if (y < prev - 2) setHidden(false)
   })
 
@@ -29,30 +28,30 @@ export function Nav({ ready }: { ready: boolean }) {
   }, [open])
 
   const go = (id: string) => {
+    const wasOpen = open
     setOpen(false)
-    // let the menu close before scrolling
-    setTimeout(() => scrollToId(id), open ? 350 : 0)
+    setTimeout(() => scrollToId(id), wasOpen ? 380 : 0)
   }
 
   return (
     <>
       <motion.header
-        className={`nav ${scrolled ? 'is-scrolled' : ''}`}
-        initial={{ y: -90, opacity: 0 }}
-        animate={ready ? { y: hidden && !open ? -110 : 0, opacity: 1 } : { y: -90, opacity: 0 }}
-        transition={{ duration: 0.8, ease: EASE, delay: ready && !scrolled ? 0.5 : 0 }}
+        className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}
+        initial={{ y: -40, opacity: 0 }}
+        animate={ready ? { y: hidden && !open ? -110 : 0, opacity: 1 } : { y: -40, opacity: 0 }}
+        transition={{ duration: 0.9, ease: EASE, delay: ready && !scrolled ? 0.7 : 0 }}
       >
-        <div className="nav__pill">
+        <div className="nav__bar container">
           <a
             href="#top"
             className="nav__logo"
-            aria-label="Buhkel home"
+            aria-label="Buhkel, back to top"
             onClick={(e) => {
               e.preventDefault()
               go('top')
             }}
           >
-            <Logo />
+            <Logo size={46} />
           </a>
           <nav className="nav__links" aria-label="Primary">
             {LINKS.map((l) => (
@@ -70,7 +69,7 @@ export function Nav({ ready }: { ready: boolean }) {
           </nav>
           <a
             href="#drop"
-            className="btn btn--light btn--sm nav__cta"
+            className="btn btn--chrome btn--sm nav__cta"
             onClick={(e) => {
               e.preventDefault()
               go('drop')
@@ -94,30 +93,29 @@ export function Nav({ ready }: { ready: boolean }) {
         {open && (
           <motion.div
             className="menu"
-            initial={{ clipPath: 'circle(0% at 92% 40px)' }}
-            animate={{ clipPath: 'circle(150% at 92% 40px)' }}
-            exit={{ clipPath: 'circle(0% at 92% 40px)' }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.35, delay: 0.1 } }}
+            transition={{ duration: 0.4 }}
           >
             <nav aria-label="Mobile">
-              {[...LINKS, { id: 'drop', label: 'Join the drop' }].map((l, i) => (
+              {[...LINKS, { id: 'top', label: 'Back to top' }].map((l, i) => (
                 <motion.a
                   key={l.id}
                   href={`#${l.id}`}
-                  initial={{ y: 40, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ duration: 0.7, ease: EASE, delay: 0.15 + i * 0.06 }}
+                  initial={{ y: 30, opacity: 0, filter: 'blur(6px)' }}
+                  animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
+                  exit={{ y: -10, opacity: 0 }}
+                  transition={{ duration: 0.7, ease: EASE, delay: 0.08 + i * 0.06 }}
                   onClick={(e) => {
                     e.preventDefault()
                     go(l.id)
                   }}
                 >
-                  <span className="mono">0{i + 1}</span>
                   {l.label}
                 </motion.a>
               ))}
             </nav>
-            <p className="menu__foot">Series 01 · 20 designs revealed</p>
           </motion.div>
         )}
       </AnimatePresence>
