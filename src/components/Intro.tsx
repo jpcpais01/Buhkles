@@ -1,24 +1,30 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { lockScroll } from '../lib/scroll'
+import { Mark } from './Logo'
 import { EASE } from './Motion'
 
 const POSTER = '/video/intro-poster.jpg'
-/** How long the intro must play before it can be skipped. */
+/** How long the film must play before it can be skipped. */
 const SKIP_AFTER_MS = 3000
 
 /**
- * Full-screen intro film shown every time the site opens. Plays muted (browsers
- * block autoplay with sound), offers a sound toggle, and can be skipped after 3s.
+ * Full-screen intro film shown every time the site opens, with sound on.
+ *
+ * Browsers only allow sound after the visitor has interacted with the page, so we
+ * first try to start with sound. If that is refused (the usual case on a first
+ * visit), an "Enter" screen over the first frame asks for one tap, and that tap
+ * starts the film with sound. Skipping unlocks 3s after the film starts playing.
  */
 export function Intro({ onDone }: { onDone: () => void }) {
   const video = useRef<HTMLVideoElement>(null)
   const bar = useRef<HTMLSpanElement>(null)
+  const enterBtn = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(true)
+  const [gate, setGate] = useState(false)
+  const [playing, setPlaying] = useState(false)
   const [canSkip, setCanSkip] = useState(false)
-  const [muted, setMuted] = useState(true)
-  const [blocked, setBlocked] = useState(false)
-
+  const [muted, setMuted] = useState(false)
   const ended = useRef(false)
 
   const finish = useCallback(() => {
@@ -34,17 +40,28 @@ export function Intro({ onDone }: { onDone: () => void }) {
     if (canSkip) finish()
   }, [canSkip, finish])
 
+  // try to start with sound; if the browser says no, ask for a tap
   useEffect(() => {
     lockScroll(true, 'intro')
     window.scrollTo(0, 0)
-    const id = setTimeout(() => setCanSkip(true), SKIP_AFTER_MS)
     const v = video.current
-    v?.play().catch(() => setBlocked(true))
-    return () => {
-      clearTimeout(id)
-      lockScroll(false, 'intro')
+    if (v) {
+      v.muted = false
+      v.play().catch(() => setGate(true))
     }
+    return () => lockScroll(false, 'intro')
   }, [])
+
+  useEffect(() => {
+    if (gate) enterBtn.current?.focus()
+  }, [gate])
+
+  // skipping unlocks a few seconds into actual playback
+  useEffect(() => {
+    if (!playing) return
+    const id = setTimeout(() => setCanSkip(true), SKIP_AFTER_MS)
+    return () => clearTimeout(id)
+  }, [playing])
 
   // progress hairline, driven straight from the video clock
   useEffect(() => {
@@ -70,6 +87,21 @@ export function Intro({ onDone }: { onDone: () => void }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [canSkip, open, finish])
 
+  const enter = (e: MouseEvent) => {
+    e.stopPropagation()
+    const v = video.current
+    if (!v) return
+    setGate(false)
+    v.muted = false
+    setMuted(false)
+    v.play().catch(() => {
+      // sound still refused (rare): play silently rather than not at all
+      v.muted = true
+      setMuted(true)
+      v.play().catch(finish)
+    })
+  }
+
   const toggleSound = (e: MouseEvent) => {
     e.stopPropagation()
     const v = video.current
@@ -79,23 +111,15 @@ export function Intro({ onDone }: { onDone: () => void }) {
     if (v.paused) v.play().catch(() => {})
   }
 
-  const playBlocked = (e: MouseEvent) => {
-    e.stopPropagation()
-    video.current
-      ?.play()
-      .then(() => setBlocked(false))
-      .catch(() => finish())
-  }
-
   return (
     <AnimatePresence>
       {open && (
         <motion.div
-          className={`intro ${canSkip ? 'can-skip' : ''}`}
+          className={`intro ${canSkip ? 'can-skip' : ''} ${playing ? 'is-playing' : ''}`}
           role="dialog"
           aria-label="BUHKEL intro film"
-          onClick={skip}
-          data-cursor={canSkip ? 'Skip' : undefined}
+          onClick={gate ? enter : skip}
+          data-cursor={canSkip ? 'Skip' : gate ? 'Enter' : undefined}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.7, ease: EASE, delay: 0.35 }}
         >
@@ -103,10 +127,9 @@ export function Intro({ onDone }: { onDone: () => void }) {
             ref={video}
             className="intro__video"
             poster={POSTER}
-            muted
             playsInline
-            autoPlay
             preload="auto"
+            onPlaying={() => setPlaying(true)}
             onEnded={finish}
             exit={{ opacity: 0, scale: 1.04 }}
             transition={{ duration: 0.6, ease: EASE }}
@@ -118,43 +141,64 @@ export function Intro({ onDone }: { onDone: () => void }) {
             <source src="/video/intro.webm" type="video/webm" onError={finish} />
           </motion.video>
 
-          {blocked && (
-            <button className="intro__play" onClick={playBlocked} aria-label="Play intro">
-              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                <path d="M5 3.2v11.6L14.6 9z" fill="currentColor" />
-              </svg>
-            </button>
-          )}
+          <AnimatePresence>
+            {gate && (
+              <motion.div
+                className="intro__gate"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.45, ease: EASE } }}
+                transition={{ duration: 0.9, ease: EASE }}
+              >
+                <motion.div
+                  className="intro__gate-inner"
+                  initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 1.1, ease: EASE, delay: 0.15 }}
+                >
+                  <Mark width="100%" sheen className="intro__gate-mark" />
+                  <button ref={enterBtn} className="btn btn--chrome intro__enter" onClick={enter}>
+                    <SoundIcon on />
+                    Enter
+                  </button>
+                  <span className="intro__gate-note mono">Sound on</span>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-          <motion.div
-            className="intro__ui"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8, ease: EASE, delay: 0.4 }}
-          >
-            <button className="intro__btn" onClick={toggleSound} aria-pressed={!muted}>
-              <SoundIcon on={!muted} />
-              <span>{muted ? 'Sound off' : 'Sound on'}</span>
-            </button>
-
-            <button
-              className="intro__btn intro__skip"
-              onClick={(e) => {
-                e.stopPropagation()
-                skip()
-              }}
-              disabled={!canSkip}
-              aria-label={canSkip ? 'Skip intro' : 'Skip available in a moment'}
+          {!gate && (
+            <motion.div
+              className="intro__ui"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8, ease: EASE, delay: 0.4 }}
             >
-              <span className="intro__ring" aria-hidden="true">
-                <svg viewBox="0 0 20 20">
-                  <circle cx="10" cy="10" r="8.5" />
-                </svg>
-              </span>
-              <span>Skip intro</span>
-            </button>
-          </motion.div>
+              <button className="intro__btn" onClick={toggleSound} aria-pressed={!muted}>
+                <SoundIcon on={!muted} />
+                <span>{muted ? 'Sound off' : 'Sound on'}</span>
+              </button>
+
+              <button
+                className="intro__btn intro__skip"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  skip()
+                }}
+                disabled={!canSkip}
+                aria-label={canSkip ? 'Skip intro' : 'Skip available in a moment'}
+              >
+                <span className="intro__ring" aria-hidden="true">
+                  <svg viewBox="0 0 20 20">
+                    <circle cx="10" cy="10" r="8.5" />
+                  </svg>
+                </span>
+                <span>Skip intro</span>
+              </button>
+            </motion.div>
+          )}
 
           <span className="intro__bar" aria-hidden="true">
             <span ref={bar} />
