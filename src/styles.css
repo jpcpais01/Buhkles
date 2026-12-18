@@ -649,23 +649,36 @@ ol {
   opacity: 0;
   transition: opacity 0.6s;
 }
-.nav.is-scrolled {
-  background: rgba(5, 5, 6, 0.62);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-}
-.nav.is-scrolled::after {
-  opacity: 1;
-}
-.nav.is-open {
-  background: transparent;
-  backdrop-filter: none;
-}
 .nav__bar {
   display: flex;
   align-items: center;
   gap: 8px;
   height: 76px;
+  border-radius: 0;
+  transition:
+    height 0.7s var(--ease),
+    max-width 0.7s var(--ease),
+    margin 0.7s var(--ease),
+    padding 0.7s var(--ease),
+    border-radius 0.7s var(--ease);
+}
+/* scrolled: the bar lifts into a floating liquid-glass capsule */
+.nav.is-scrolled .nav__bar {
+  height: 60px;
+  max-width: min(1120px, calc(100% - 24px));
+  margin-top: 12px;
+  padding-left: 22px;
+  padding-right: 10px;
+  border-radius: 99px;
+}
+.nav.is-open .nav__bar {
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.nav.is-open .nav__bar::before {
+  opacity: 0;
 }
 .nav__logo {
   margin-right: auto;
@@ -1015,8 +1028,6 @@ ol {
   gap: 4px;
   padding: 5px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.03);
-  box-shadow: inset 0 0 0 1px var(--line);
 }
 .chip {
   position: relative;
@@ -1033,14 +1044,27 @@ ol {
   color: var(--fg);
 }
 .chip.is-active {
-  color: #0a0a0c;
+  color: #fff;
 }
+/* the active marker is a drop of liquid glass sliding over the labels */
 .chip__bg {
   position: absolute;
   inset: 0;
+  z-index: 1;
   border-radius: 99px;
-  background: linear-gradient(180deg, #ffffff 0%, #e7e9ed 45%, #c9cdd3 55%, #f2f3f5 100%);
-  box-shadow: inset 0 1px 0 #fff;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.22), transparent 60%),
+    rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.08),
+    0 6px 18px -6px rgba(0, 0, 0, 0.8),
+    0 0 22px -4px rgba(130, 150, 255, 0.35);
+}
+.has-liquid .chip__bg {
+  -webkit-backdrop-filter: url(#lg-chip) saturate(170%) brightness(1.18);
+  backdrop-filter: url(#lg-chip) saturate(170%) brightness(1.18);
 }
 .chip__label {
   position: relative;
@@ -1385,11 +1409,12 @@ ol {
   font-size: 9.5px;
 }
 .swatch:hover {
-  background: rgba(255, 255, 255, 0.06);
+  --rim: 200deg;
 }
 .swatch.is-active {
-  background: rgba(255, 255, 255, 0.07);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  --rim: 120deg;
+  outline: 1px solid rgba(255, 255, 255, 0.35);
+  outline-offset: 2px;
 }
 .spec {
   border-top: 1px solid var(--line);
@@ -1922,6 +1947,208 @@ ol {
   .modal__nav span:not(.mono) {
     display: none;
   }
+}
+
+/* ---------- liquid glass ---------- */
+/* Shared material: tint, blur, inner light and a specular rim. Chromium also gets
+   edge refraction through the SVG filters in LiquidGlass.tsx (html.has-liquid). */
+
+.glass,
+.btn--glass,
+.intro__btn,
+.drop__form,
+.modal__close,
+.swatch,
+.filters [role='tablist'],
+.nav.is-scrolled .nav__bar,
+.hero__caption,
+.cursor__label,
+.scrollbar__thumb {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015) 60%, rgba(255, 255, 255, 0.04)),
+    rgba(14, 14, 20, 0.28);
+  -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.08);
+  backdrop-filter: blur(16px) saturate(180%) brightness(1.08);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.32),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+    inset 0 0 22px rgba(255, 255, 255, 0.035),
+    0 14px 36px -16px rgba(0, 0, 0, 0.75);
+}
+.glass::before,
+.btn--glass::before,
+.intro__btn::before,
+.drop__form::before,
+.modal__close::before,
+.swatch::before,
+.filters [role='tablist']::before,
+.nav.is-scrolled .nav__bar::before,
+.scrollbar__thumb::before,
+.hero__caption::before,
+.cursor__label::before,
+.modal__panel::before,
+.chip__bg::before {
+  /* specular rim: bright where light hits, fading round the sides */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--rim, 155deg),
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.1) 26%,
+    rgba(255, 255, 255, 0) 48%,
+    rgba(255, 255, 255, 0.06) 72%,
+    rgba(255, 255, 255, 0.38)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* refraction, Chromium only: light blur so the bending reads */
+.has-liquid .btn--glass,
+.has-liquid .intro__btn,
+.has-liquid .drop__form,
+.has-liquid .swatch,
+.has-liquid .hero__caption,
+.has-liquid .filters [role='tablist'] {
+  -webkit-backdrop-filter: url(#lg-pill) blur(7px) saturate(190%) brightness(1.1);
+  backdrop-filter: url(#lg-pill) blur(7px) saturate(190%) brightness(1.1);
+}
+.has-liquid .nav.is-scrolled .nav__bar {
+  -webkit-backdrop-filter: url(#lg-bar) blur(10px) saturate(190%) brightness(1.06);
+  backdrop-filter: url(#lg-bar) blur(10px) saturate(190%) brightness(1.06);
+}
+.has-liquid .modal__close {
+  backdrop-filter: url(#lg-round) blur(6px) saturate(180%);
+}
+.has-liquid .scrollbar__thumb {
+  backdrop-filter: url(#lg-thumb) blur(3px) saturate(200%) brightness(1.25);
+}
+.has-liquid .glass {
+  backdrop-filter: url(#lg-panel) blur(10px) saturate(190%) brightness(1.08);
+}
+
+/* the cursor label is a small lens that bends the artwork under it */
+.cursor__label {
+  position: absolute;
+  padding: 9px 15px;
+  color: #fff;
+  background:
+    radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, 0.2), transparent 65%),
+    rgba(10, 10, 16, 0.42);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+.has-liquid .cursor__label {
+  -webkit-backdrop-filter: url(#lg-chip) blur(1.5px) saturate(180%) brightness(1.15);
+  backdrop-filter: url(#lg-chip) blur(1.5px) saturate(180%) brightness(1.15);
+}
+.modal__close {
+  position: absolute;
+}
+.hero__caption {
+  padding: 9px 16px 9px 12px;
+  border-radius: 99px;
+}
+/* the detail panel floats as thick dark glass over the blurred page */
+.modal__panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01) 40%),
+    rgba(14, 14, 19, 0.62);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  backdrop-filter: blur(30px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.25),
+    0 40px 120px -40px rgba(0, 0, 0, 0.9);
+}
+.modal__panel::before {
+  --rim: 165deg;
+  z-index: 4;
+}
+
+/* ---------- scrollbar ---------- */
+
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+.modal__panel::-webkit-scrollbar {
+  display: none;
+}
+.modal__panel {
+  scrollbar-width: none;
+}
+.scrollbar {
+  position: fixed;
+  top: 10px;
+  bottom: 10px;
+  right: 4px;
+  z-index: 120;
+  width: 18px;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+  pointer-events: none;
+}
+.scrollbar.is-visible {
+  opacity: 1;
+}
+@media (pointer: fine) {
+  .scrollbar.is-visible,
+  .scrollbar.is-near {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+.scrollbar__thumb {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 7px;
+  border-radius: 99px;
+  will-change: transform;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.24)),
+    rgba(120, 130, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.5),
+    0 0 18px rgba(120, 140, 255, 0.18),
+    0 6px 16px -6px rgba(0, 0, 0, 0.8);
+  transition:
+    width 0.35s var(--ease),
+    right 0.35s var(--ease),
+    background-color 0.35s;
+  cursor: grab;
+}
+.scrollbar__thumb::after {
+  /* a slow holographic sheen inside the glass */
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--holo-soft);
+  background-size: 100% 300%;
+  opacity: 0.22;
+  mix-blend-mode: screen;
+  animation: holo-pan-y 6s linear infinite;
+}
+@keyframes holo-pan-y {
+  to {
+    background-position: 0 -300%;
+  }
+}
+.scrollbar:hover .scrollbar__thumb,
+.scrollbar.is-dragging .scrollbar__thumb {
+  width: 11px;
+  right: 3px;
+}
+.scrollbar.is-dragging .scrollbar__thumb {
+  cursor: grabbing;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -45,3 +45,9 @@ export function lockScroll(locked: boolean, key = 'ui') {
   }
   document.documentElement.style.overflow = on ? 'hidden' : ''
 }
+
+/** Jump or glide to an exact scroll position (used by the custom scrollbar). */
+export function scrollToY(y: number, immediate = true) {
+  if (lenis) lenis.scrollTo(y, { immediate, duration: immediate ? 0 : 1.1, force: true })
+  else window.scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' })
+}

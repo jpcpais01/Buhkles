@@ -3,8 +3,10 @@ import { BuckleModal } from './components/BuckleModal'
 import { Collection } from './components/Collection'
 import { Cursor } from './components/Cursor'
 import { Footer } from './components/Footer'
+import { GlassScrollbar } from './components/GlassScrollbar'
 import { Hero } from './components/Hero'
 import { Intro } from './components/Intro'
+import { LiquidGlassDefs } from './components/LiquidGlass'
 import { Nav } from './components/Nav'
 import { Preloader } from './components/Preloader'
 import { Specimen, type SpecimenId } from './components/Specimen'
@@ -32,6 +34,7 @@ export default function App() {
 
   return (
     <>
+      <LiquidGlassDefs />
       <Intro onDone={onIntroDone} />
       <Preloader onDone={onLoaded} />
       <Cursor />
@@ -44,6 +47,7 @@ export default function App() {
       </main>
       <Footer />
       <BuckleModal buckle={active} onClose={close} onChange={setActive} onView3D={view3D} />
+      <GlassScrollbar />
       <div className="grain" aria-hidden="true" />
     </>
   )
