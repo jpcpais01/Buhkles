@@ -107,7 +107,7 @@ export function Specimen({ which, setWhich }: { which: SpecimenId; setWhich: (w:
 
         <div className="specimen__info">
           <Eyebrow>
-            <span className="mono">05</span> Specimen
+            <span className="mono">04</span> Specimen
           </Eyebrow>
           <Title className="h2" text={'Hold it up\nto the *light.*'} />
           <Reveal>

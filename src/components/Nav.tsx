@@ -8,7 +8,7 @@ const LINKS = [
   { id: 'collection', label: 'Collection' },
   { id: 'rarity', label: 'Rarity' },
   { id: 'specimen', label: 'In 3D' },
-  { id: 'unbox', label: 'Open a box' },
+  { id: 'faq', label: 'FAQ' },
 ]
 
 export function Nav({ ready }: { ready: boolean }) {
@@ -46,7 +46,7 @@ export function Nav({ ready }: { ready: boolean }) {
           <a
             href="#top"
             className="nav__logo"
-            aria-label="Buhkle home"
+            aria-label="Buhkel home"
             onClick={(e) => {
               e.preventDefault()
               go('top')

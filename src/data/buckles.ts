@@ -264,25 +264,3 @@ export function pullRate(b: Buckle) {
 export function oneIn(b: Buckle) {
   return Math.round(100 / pullRate(b))
 }
-
-/** Weighted pull: pick a tier by its odds, then a design inside it. */
-export function pull(): Buckle {
-  let roll = Math.random() * 100
-  let tier: RarityId = 'common'
-  for (const r of RARITIES) {
-    if (roll < r.odds) {
-      tier = r.id
-      break
-    }
-    roll -= r.odds
-  }
-  const pool = BUCKLES.filter((b) => b.rarity === tier)
-  return pool[Math.floor(Math.random() * pool.length)]
-}
-
-export function serialFor(b: Buckle) {
-  if (b.edition) {
-    return `${padNo(1 + Math.floor(Math.random() * b.edition))}/${b.edition}`
-  }
-  return `#${String(1 + Math.floor(Math.random() * 9999)).padStart(4, '0')}`
-}

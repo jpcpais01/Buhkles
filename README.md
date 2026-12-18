@@ -1,6 +1,6 @@
-# BUHKLE
+# BUHKEL
 
-Brand site for Buhkle, collectible sneaker buckles sold in sealed blind boxes.
+Brand site for Buhkel, collectible sneaker buckles sold in sealed blind boxes.
 
 Built with Vite, React, TypeScript, three.js (react-three-fiber), Motion and Lenis.
 

@@ -13,7 +13,7 @@ export function Logo() {
   return (
     <span className="logo">
       <Mark />
-      <span className="logo__word">BUHKLE</span>
+      <span className="logo__word">BUHKEL</span>
     </span>
   )
 }

@@ -4,7 +4,7 @@ import { EASE, Eyebrow, Reveal, Title } from './Motion'
 
 const QA = [
   {
-    q: 'What exactly is a Buhkle?',
+    q: 'What exactly is a Buhkel?',
     a: 'A small, sculpted buckle that threads onto your shoelaces. Two woven straps hold it in place, so it sits right in the middle of your laces like a tiny piece of jewellery for your sneakers.',
   },
   {
@@ -35,7 +35,7 @@ export function Faq() {
     <section className="faq container" id="faq">
       <div className="faq__head">
         <Eyebrow>
-          <span className="mono">08</span> FAQ
+          <span className="mono">06</span> FAQ
         </Eyebrow>
         <Title className="h2" text={'Questions,\n*answered.*'} />
       </div>

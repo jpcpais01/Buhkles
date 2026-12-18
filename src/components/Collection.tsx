@@ -81,7 +81,7 @@ export function Collection({ onOpen }: { onOpen: (b: Buckle) => void }) {
         <div className="section-head section-head--split">
           <div>
             <Eyebrow>
-              <span className="mono">04</span> Series 01
+              <span className="mono">03</span> Series 01
             </Eyebrow>
             <Title className="h2" text={'The *collection.*'} />
           </div>

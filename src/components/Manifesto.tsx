@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { Eyebrow } from './Motion'
 
 const TEXT =
-  'Every pair of sneakers says something. A Buhkle says it *louder.* Small objects, made with an obsessive amount of detail, that clip onto your laces in seconds. Each one is sealed in a blind box, so the only way to know what you got is to *open it.*'
+  'Every pair of sneakers says something. A Buhkel says it *louder.* Small sculpted objects that clip onto your laces in seconds. Each one arrives in a sealed box, and the only way to know which one you got is to *open it.*'
 
 function Word({ word, range, progress }: { word: string; range: [number, number]; progress: MotionValue<number> }) {
   const opacity = useTransform(progress, range, [0.14, 1])

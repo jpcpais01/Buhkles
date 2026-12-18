@@ -28,7 +28,7 @@ export function Waitlist() {
         const res = await fetch(ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ email, source: 'buhkle.com' }),
+          body: JSON.stringify({ email, source: 'buhkel.com' }),
         })
         if (!res.ok) throw new Error(String(res.status))
       } else {
@@ -49,7 +49,7 @@ export function Waitlist() {
       </div>
       <div className="container drop__inner">
         <Eyebrow>
-          <span className="mono">07</span> The drop
+          <span className="mono">05</span> The drop
         </Eyebrow>
         <Title className="h1" text={'Series 01 drops *soon.*'} />
         <Reveal>
@@ -104,7 +104,7 @@ export function Waitlist() {
                   aria-invalid={status === 'error'}
                   aria-describedby="email-msg"
                 />
-                <button className="btn btn--dark" type="submit" disabled={status === 'sending'}>
+                <button className="btn btn--light" type="submit" disabled={status === 'sending'}>
                   {status === 'sending' ? 'Joining…' : 'Join the drop'}
                   <Arrow />
                 </button>

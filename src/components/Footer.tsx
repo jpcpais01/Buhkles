@@ -7,7 +7,6 @@ const EXPLORE = [
   { id: 'collection', label: 'Collection' },
   { id: 'rarity', label: 'Rarity & odds' },
   { id: 'specimen', label: 'In 3D' },
-  { id: 'unbox', label: 'Open a box' },
   { id: 'faq', label: 'FAQ' },
 ]
 
@@ -62,10 +61,10 @@ export function Footer() {
         </nav>
       </div>
       <div className="footer__word" aria-hidden="true">
-        <motion.span style={{ y }}>BUHKLE</motion.span>
+        <motion.span style={{ y }}>BUHKEL</motion.span>
       </div>
       <div className="container footer__bottom mono muted">
-        <span>© {new Date().getFullYear()} Buhkle</span>
+        <span>© {new Date().getFullYear()} Buhkel</span>
         <span>Series 01 · Made for laces</span>
       </div>
     </footer>

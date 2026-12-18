@@ -1,12 +1,10 @@
 import { useCallback, useState } from 'react'
-import { BlindBox } from './components/BlindBox'
 import { BuckleModal } from './components/BuckleModal'
 import { Collection } from './components/Collection'
 import { Cursor } from './components/Cursor'
 import { Faq } from './components/Faq'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
-import { HowItWorks } from './components/HowItWorks'
 import { Manifesto } from './components/Manifesto'
 import { Marquee } from './components/Marquee'
 import { Nav } from './components/Nav'
@@ -41,11 +39,9 @@ export default function App() {
         <Hero ready={ready} />
         <Marquee onOpen={setActive} />
         <Manifesto />
-        <HowItWorks />
         <RaritySection onOpen={setActive} />
         <Collection onOpen={setActive} />
         <Specimen which={specimen} setWhich={setSpecimen} />
-        <BlindBox onOpen={setActive} />
         <Waitlist />
         <Faq />
       </main>

@@ -9,14 +9,14 @@ export function RaritySection({ onOpen }: { onOpen: (b: Buckle) => void }) {
         <div className="section-head section-head--split">
           <div>
             <Eyebrow>
-              <span className="mono">03</span> Rarity
+              <span className="mono">02</span> Rarity
             </Eyebrow>
             <Title className="h2" text={'Five tiers.\nOne *pull.*'} />
           </div>
           <Reveal className="section-head__aside">
             <p>
-              Every box is a roll of the dice, and we think you should know the odds. These are the real
-              pull rates for Series 01, printed on every box.
+              Every box is a roll of the dice, so the odds are out in the open. These are the pull rates
+              for Series 01, printed on every box.
             </p>
           </Reveal>
         </div>

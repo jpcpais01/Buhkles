@@ -94,7 +94,7 @@ export function BuckleModal({ buckle, onClose, onChange, onView3D }: Props) {
                     {buckle.name}
                   </h2>
                   <p className="modal__tagline">{buckle.tagline}</p>
-                  <dl className="spec spec--light">
+                  <dl className="spec modal__spec">
                     <div>
                       <dt>Finish</dt>
                       <dd>{buckle.material}</dd>
@@ -112,7 +112,7 @@ export function BuckleModal({ buckle, onClose, onChange, onView3D }: Props) {
                     </div>
                   </dl>
                   {buckle.model && (
-                    <button className="btn btn--dark" onClick={() => onView3D(buckle)}>
+                    <button className="btn btn--light" onClick={() => onView3D(buckle)}>
                       View in 3D <Arrow />
                     </button>
                   )}

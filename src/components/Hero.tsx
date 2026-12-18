@@ -15,7 +15,7 @@ function HeroScene({ turn, scroll }: { turn: RefObject<TurnState>; scroll: Motio
   const { viewport, wide } = useLayout()
   const width = wide ? Math.min(viewport.width * 0.46, viewport.height * 0.8, 3.3) : Math.min(viewport.width * 0.9, 2.8)
   const pos: [number, number, number] = wide
-    ? [viewport.width * 0.19, 0.12, 0]
+    ? [viewport.width * 0.19, -0.04, 0]
     : [0, viewport.height * 0.19, 0]
   return (
     <>
@@ -85,25 +85,25 @@ export function Hero({ ready }: { ready: boolean }) {
           </p>
           <div className="hero__ctas">
             <a
-              href="#unbox"
-              className="btn btn--light"
-              onClick={(e) => {
-                e.preventDefault()
-                scrollToId('unbox')
-              }}
-            >
-              Open a blind box
-              <Arrow />
-            </a>
-            <a
               href="#collection"
-              className="btn btn--ghost-light"
+              className="btn btn--light"
               onClick={(e) => {
                 e.preventDefault()
                 scrollToId('collection')
               }}
             >
-              See the collection
+              Explore the collection
+              <Arrow />
+            </a>
+            <a
+              href="#specimen"
+              className="btn btn--ghost-light"
+              onClick={(e) => {
+                e.preventDefault()
+                scrollToId('specimen')
+              }}
+            >
+              See it in 3D
             </a>
           </div>
         </motion.div>

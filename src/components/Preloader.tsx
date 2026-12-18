@@ -80,7 +80,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
               <Mark size={56} />
             </motion.div>
             <div className="preloader__word">
-              {'BUHKLE'.split('').map((c, i) => (
+              {'BUHKEL'.split('').map((c, i) => (
                 <span className="t-mask" key={i}>
                   <motion.span
                     initial={{ y: '110%' }}
@@ -96,7 +96,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
               <span style={{ transform: `scaleX(${shown / 100})` }} />
             </div>
             <div className="preloader__meta">
-              <span>Unboxing Series 01</span>
+              <span>Series 01</span>
               <span className="mono">{String(Math.round(shown)).padStart(3, '0')}</span>
             </div>
           </motion.div>
