@@ -111,6 +111,8 @@ export function Intro({ onDone }: { onDone: () => void }) {
             exit={{ opacity: 0, scale: 1.04 }}
             transition={{ duration: 0.6, ease: EASE }}
           >
+            {/* 1080p for larger screens, 720p for phones */}
+            <source src="/video/intro-1080.mp4" type="video/mp4" media="(min-width: 900px)" />
             <source src="/video/intro.mp4" type="video/mp4" />
             {/* the last source erroring means nothing playable: go straight to the site */}
             <source src="/video/intro.webm" type="video/webm" onError={finish} />
