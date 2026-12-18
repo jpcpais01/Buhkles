@@ -6,6 +6,7 @@ import { Footer } from './components/Footer'
 import { GlassScrollbar } from './components/GlassScrollbar'
 import { Hero } from './components/Hero'
 import { Intro } from './components/Intro'
+import { Lookbook } from './components/Lookbook'
 import { LiquidGlassDefs } from './components/LiquidGlass'
 import { Nav } from './components/Nav'
 import { Preloader } from './components/Preloader'
@@ -20,6 +21,8 @@ export default function App() {
   const [introDone, setIntroDone] = useState(false)
   const ready = loaded && introDone
   const [active, setActive] = useState<Buckle | null>(null)
+  /** Which image the detail view opens on: the close-up, or the lookbook photo. */
+  const [view, setView] = useState<'shot' | 'photo'>('shot')
   const [specimen, setSpecimen] = useState<SpecimenId>('flame')
 
   const onLoaded = useCallback(() => setLoaded(true), [])
@@ -41,12 +44,23 @@ export default function App() {
       <Nav ready={ready} />
       <main>
         <Hero ready={ready} />
-        <Collection onOpen={setActive} />
+        <Lookbook
+          onOpen={(b) => {
+            setView('photo')
+            setActive(b)
+          }}
+        />
+        <Collection
+          onOpen={(b) => {
+            setView('shot')
+            setActive(b)
+          }}
+        />
         <Specimen which={specimen} setWhich={setSpecimen} />
         <Waitlist />
       </main>
       <Footer />
-      <BuckleModal buckle={active} onClose={close} onChange={setActive} onView3D={view3D} />
+      <BuckleModal buckle={active} view={view} onClose={close} onChange={setActive} onView3D={view3D} />
       <GlassScrollbar />
       <div className="grain" aria-hidden="true" />
     </>

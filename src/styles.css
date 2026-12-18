@@ -1008,6 +1008,213 @@ ol {
   }
 }
 
+/* ---------- lookbook ---------- */
+
+.lookbook {
+  position: relative;
+  padding-top: var(--section);
+}
+.lookbook.is-pinned {
+  padding-top: 0;
+  margin-top: var(--section);
+}
+.lookbook__sticky {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4.5vh, 52px);
+}
+.is-pinned .lookbook__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 40px;
+}
+.lookbook__head {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: end;
+  gap: 40px;
+}
+.lookbook__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+}
+.lookbook__aside p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--fg-2);
+  max-width: 25em;
+  text-align: right;
+}
+.lookbook__count {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--fg-3);
+}
+.lookbook__count b {
+  font-weight: 500;
+  color: var(--fg);
+}
+.lookbook__track {
+  --look-h: min(56vh, 600px);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(16px, 1.8vw, 28px);
+  width: max-content;
+  padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
+  will-change: transform;
+}
+.look {
+  flex: none;
+  margin: 0;
+}
+.look__btn {
+  display: block;
+  text-align: left;
+}
+.look__frame {
+  position: relative;
+  display: block;
+  height: var(--look-h);
+  width: calc(var(--look-h) * var(--ar));
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow:
+    0 40px 90px -50px color-mix(in srgb, var(--tint) 70%, transparent),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition:
+    box-shadow 0.7s var(--ease),
+    transform 0.9s var(--ease);
+}
+.look__frame img {
+  position: absolute;
+  top: 0;
+  left: -6%;
+  width: 112%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.7s var(--ease);
+}
+.look__frame::after {
+  /* holographic hairline that lights up on hover */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--holo);
+  background-size: 300% 100%;
+  animation: holo-pan 5s linear infinite;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.look__btn:hover .look__frame {
+  transform: translateY(-6px);
+  box-shadow:
+    0 50px 100px -40px color-mix(in srgb, var(--tint) 90%, transparent),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.look__btn:hover .look__frame::after {
+  opacity: 1;
+}
+.look__btn:hover .look__frame img {
+  filter: saturate(1.12) brightness(1.04);
+}
+.look__cap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-left: 2px;
+}
+.look__no {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--fg-3);
+}
+.look__name {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-right: auto;
+}
+.lookbook__foot {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.lookbook__bar {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+.lookbook__bar span {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: var(--holo);
+  transition: transform 0.4s var(--ease);
+}
+.is-pinned .lookbook__bar span {
+  transition: none;
+}
+.lookbook__hint {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+/* phones and tablets: a native swipe row with snap points */
+.lookbook:not(.is-pinned) .lookbook__track {
+  --look-h: min(84vw, 440px);
+  width: auto;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pad);
+  padding-inline: var(--pad);
+  padding-bottom: 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.lookbook:not(.is-pinned) .lookbook__track::-webkit-scrollbar {
+  display: none;
+}
+.lookbook:not(.is-pinned) .look {
+  scroll-snap-align: start;
+}
+.lookbook:not(.is-pinned) .look--wide .look__frame {
+  width: min(88vw, 640px);
+  height: calc(min(88vw, 640px) / var(--ar));
+}
+@media (max-width: 900px) {
+  .lookbook__head {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .lookbook__aside {
+    align-items: flex-start;
+  }
+  .lookbook__aside p {
+    text-align: left;
+  }
+}
+
 /* ---------- collection ---------- */
 
 .collection {
@@ -1140,6 +1347,22 @@ ol {
     transform 1.2s var(--ease),
     filter 0.8s var(--ease);
   filter: saturate(0.92) brightness(0.92);
+}
+/* cards with lookbook photography swap to it on hover */
+.card__media .card__photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  filter: none;
+  transform: scale(1.08);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 1.4s var(--ease);
+}
+.card__btn:hover .card__media .card__photo,
+.card__btn:focus-visible .card__media .card__photo {
+  opacity: 1;
+  transform: scale(1.02);
 }
 /* holographic foil that follows the pointer */
 .card__foil {
@@ -1505,9 +1728,31 @@ ol {
   background: var(--surface);
 }
 .modal__media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.modal__views {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 99px;
+}
+.modal__views .chip {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+.modal__views .chip.is-active {
+  color: #fff;
 }
 .modal__media--legendary::after {
   content: '';
@@ -1960,6 +2205,7 @@ ol {
 .modal__close,
 .swatch,
 .filters [role='tablist'],
+.modal__views,
 .nav.is-scrolled .nav__bar,
 .hero__caption,
 .cursor__label,
@@ -1983,6 +2229,7 @@ ol {
 .modal__close::before,
 .swatch::before,
 .filters [role='tablist']::before,
+.modal__views::before,
 .nav.is-scrolled .nav__bar::before,
 .scrollbar__thumb::before,
 .hero__caption::before,
@@ -2017,6 +2264,7 @@ ol {
 .has-liquid .drop__form,
 .has-liquid .swatch,
 .has-liquid .hero__caption,
+.has-liquid .modal__views,
 .has-liquid .filters [role='tablist'] {
   -webkit-backdrop-filter: url(#lg-pill) blur(7px) saturate(190%) brightness(1.1);
   backdrop-filter: url(#lg-pill) blur(7px) saturate(190%) brightness(1.1);
@@ -2049,7 +2297,8 @@ ol {
   -webkit-backdrop-filter: url(#lg-chip) blur(1.5px) saturate(180%) brightness(1.15);
   backdrop-filter: url(#lg-chip) blur(1.5px) saturate(180%) brightness(1.15);
 }
-.modal__close {
+.modal__close,
+.modal__views {
   position: absolute;
 }
 .hero__caption {

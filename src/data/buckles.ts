@@ -434,6 +434,27 @@ export const BUCKLES: Buckle[] = [
 
 export const imageOf = (b: Buckle) => `/buckles/${b.slug}.webp`
 
+/**
+ * Editorial product photography (studio and on-foot), keyed by slug, with each
+ * shot's aspect ratio. The order here is the order of the lookbook.
+ */
+export const PHOTOS: Record<string, number> = {
+  'iridescent-flame': 16 / 9,
+  'player-one': 4 / 5,
+  croissant: 1,
+  'deep-end': 4 / 5,
+  'high-roller': 1,
+  'sunday-drive': 4 / 5,
+  'open-sea': 1,
+  'porcelain-dragon': 4 / 5,
+  rangefinder: 1,
+  'couch-cat': 4 / 5,
+}
+export const hasPhoto = (b: Buckle) => b.slug in PHOTOS
+export const photoOf = (b: Buckle) => `/photos/${b.slug}.webp`
+export const squarePhotoOf = (b: Buckle) => `/photos/${b.slug}-sq.webp`
+export const LOOKBOOK = Object.keys(PHOTOS).map((slug) => BUCKLES.find((b) => b.slug === slug)!)
+
 export const padNo = (n: number) => String(n).padStart(3, '0')
 
 /** Per-design pull rate, in percent. */

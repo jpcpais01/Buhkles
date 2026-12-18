@@ -5,6 +5,7 @@ import { Logo } from './Logo'
 import { EASE } from './Motion'
 
 const LINKS = [
+  { id: 'lookbook', label: 'Lookbook' },
   { id: 'collection', label: 'Collection' },
   { id: 'specimen', label: 'In 3D' },
   { id: 'drop', label: 'The drop' },

@@ -1,22 +1,30 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useRef } from 'react'
-import { BUCKLES, RARITY, imageOf, oneIn, padNo, pullRate, type Buckle } from '../data/buckles'
+import { useEffect, useRef, useState } from 'react'
+import { BUCKLES, RARITY, hasPhoto, imageOf, oneIn, padNo, pullRate, squarePhotoOf, type Buckle } from '../data/buckles'
 import { lockScroll } from '../lib/scroll'
 import { RarityPill } from './Collection'
 import { Arrow } from './Hero'
 import { EASE } from './Motion'
 
+type View = 'shot' | 'photo'
+
 interface Props {
   buckle: Buckle | null
+  /** Image to open on when the buckle has lookbook photography. */
+  view: View
   onClose: () => void
   onChange: (b: Buckle) => void
   onView3D: (b: Buckle) => void
 }
 
-export function BuckleModal({ buckle, onClose, onChange, onView3D }: Props) {
+export function BuckleModal({ buckle, view, onClose, onChange, onView3D }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const lastFocus = useRef<Element | null>(null)
   const open = !!buckle
+  // a manual pick only applies to the buckle it was made on
+  const [pick, setPick] = useState<{ slug: string; view: View } | null>(null)
+  const photo = !!buckle && hasPhoto(buckle)
+  const mode: View = !photo ? 'shot' : pick && pick.slug === buckle?.slug ? pick.view : view
 
   useEffect(() => {
     if (!open) return
@@ -83,7 +91,46 @@ export function BuckleModal({ buckle, onClose, onChange, onView3D }: Props) {
                 transition={{ duration: 0.4, ease: EASE }}
               >
                 <div className={`modal__media modal__media--${buckle.rarity}`}>
-                  <img src={imageOf(buckle)} alt={`${buckle.name} buckle clipped onto a sneaker`} width={620} height={620} />
+                  <AnimatePresence initial={false}>
+                    <motion.img
+                      key={mode}
+                      src={mode === 'photo' ? squarePhotoOf(buckle) : imageOf(buckle)}
+                      alt={
+                        mode === 'photo'
+                          ? `${buckle.name} buckle, product photograph`
+                          : `${buckle.name} buckle clipped onto a sneaker`
+                      }
+                      width={620}
+                      height={620}
+                      initial={{ opacity: 0, scale: 1.04 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.6, ease: EASE }}
+                    />
+                  </AnimatePresence>
+                  {photo && (
+                    <div className="modal__views" role="tablist" aria-label="Image">
+                      {(
+                        [
+                          ['shot', 'Close-up'],
+                          ['photo', 'Lookbook'],
+                        ] as const
+                      ).map(([id, label]) => (
+                        <button
+                          key={id}
+                          role="tab"
+                          aria-selected={mode === id}
+                          className={`chip ${mode === id ? 'is-active' : ''}`}
+                          onClick={() => setPick({ slug: buckle.slug, view: id })}
+                        >
+                          {mode === id && (
+                            <motion.span layoutId="view-bg" className="chip__bg" transition={{ duration: 0.5, ease: EASE }} />
+                          )}
+                          <span className="chip__label">{label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <div className="modal__info">
                   <div className="modal__top">

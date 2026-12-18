@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useState, type PointerEvent } from 'react'
-import { BUCKLES, RARITIES, RARITY, imageOf, padNo, type Buckle, type RarityId } from '../data/buckles'
+import { BUCKLES, RARITIES, RARITY, hasPhoto, imageOf, padNo, squarePhotoOf, type Buckle, type RarityId } from '../data/buckles'
 import { EASE, Eyebrow, Reveal, Title } from './Motion'
 
 type Filter = 'all' | RarityId
@@ -57,6 +57,9 @@ function Card({ b, onOpen, index }: { b: Buckle; onOpen: (b: Buckle) => void; in
       >
         <span className="card__media">
           <img src={imageOf(b)} alt="" loading="lazy" decoding="async" width={600} height={600} />
+          {hasPhoto(b) && (
+            <img className="card__photo" src={squarePhotoOf(b)} alt="" loading="lazy" decoding="async" width={600} height={600} />
+          )}
           <span className="card__foil" aria-hidden="true" />
           <span className="card__no mono">{padNo(b.no)}</span>
           {b.edition && <span className="card__ed mono">1 / {b.edition}</span>}
