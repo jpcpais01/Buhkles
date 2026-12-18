@@ -930,6 +930,16 @@ ol {
   grid-template-columns: repeat(4, 1fr);
   gap: 20px 18px;
 }
+.collection__more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(36px, 5vw, 56px);
+}
+.collection__more-n {
+  font-size: 11px;
+  color: var(--fg-3);
+  letter-spacing: 0.04em;
+}
 .card {
   position: relative;
   perspective: 900px;

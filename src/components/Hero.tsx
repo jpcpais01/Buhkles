@@ -12,9 +12,9 @@ import { EASE, Title } from './Motion'
 function HeroScene({ turn, scroll }: { turn: RefObject<TurnState>; scroll: MotionValue<number> }) {
   const { viewport, wide } = useLayout()
   const width = wide
-    ? Math.min(viewport.width * 0.5, viewport.height * 0.86, 3.5)
+    ? Math.min(viewport.width * 0.42, viewport.height * 0.8, 3.4)
     : Math.min(viewport.width * 0.92, 2.9)
-  const pos: [number, number, number] = wide ? [viewport.width * 0.17, 0.06, 0] : [0, viewport.height * 0.2, 0]
+  const pos: [number, number, number] = wide ? [viewport.width * 0.25, 0.06, 0] : [0, viewport.height * 0.2, 0]
   return (
     <>
       <Studio />

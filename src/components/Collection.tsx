@@ -5,6 +5,9 @@ import { EASE, Eyebrow, Reveal, Title } from './Motion'
 
 type Filter = 'all' | RarityId
 
+/** Cards shown before "Show all". Divisible by 4, 3 and 2 so every grid row is full. */
+const PREVIEW = 12
+
 export function RarityPill({ id, className = '' }: { id: RarityId; className?: string }) {
   const r = RARITY[id]
   return (
@@ -92,7 +95,11 @@ function Locked({ n, index }: { n: number; index: number }) {
 
 export function Collection({ onOpen }: { onOpen: (b: Buckle) => void }) {
   const [filter, setFilter] = useState<Filter>('all')
-  const list = filter === 'all' ? BUCKLES : BUCKLES.filter((b) => b.rarity === filter)
+  const [expanded, setExpanded] = useState(false)
+  const all = filter === 'all' ? BUCKLES : BUCKLES.filter((b) => b.rarity === filter)
+  const clipped = filter === 'all' && !expanded
+  const list = clipped ? all.slice(0, PREVIEW) : all
+  const next = BUCKLES.length + 1
   const chips: { id: Filter; label: string; meta: string }[] = [
     { id: 'all', label: 'All', meta: String(BUCKLES.length) },
     ...RARITIES.map((r) => ({ id: r.id, label: r.name, meta: `${r.odds}%` })),
@@ -108,7 +115,7 @@ export function Collection({ onOpen }: { onOpen: (b: Buckle) => void }) {
           </div>
           <Reveal className="section-head__aside">
             <p>
-              Hundreds of designs, five rarities, one sealed box. Twenty are revealed so far. The percentages are
+              Hundreds of designs, five rarities, one sealed box. Forty are revealed so far. The percentages are
               the odds of pulling each tier.
             </p>
           </Reveal>
@@ -144,9 +151,19 @@ export function Collection({ onOpen }: { onOpen: (b: Buckle) => void }) {
               <Card key={b.slug} b={b} onOpen={onOpen} index={i} />
             ))}
             {filter === 'all' &&
-              [21, 22, 23, 24].map((n, i) => <Locked key={`locked-${n}`} n={n} index={list.length + i} />)}
+              expanded &&
+              [0, 1, 2, 3].map((k) => <Locked key={`locked-${k}`} n={next + k} index={list.length + k} />)}
           </AnimatePresence>
         </motion.ul>
+
+        {clipped && (
+          <Reveal className="collection__more" y={14}>
+            <button className="btn btn--glass" onClick={() => setExpanded(true)}>
+              Show all {BUCKLES.length}
+              <span className="mono collection__more-n">+{BUCKLES.length - PREVIEW}</span>
+            </button>
+          </Reveal>
+        )}
       </div>
     </section>
   )
