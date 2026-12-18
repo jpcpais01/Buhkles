@@ -22,7 +22,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     start.current = performance.now()
-    lockScroll(true)
+    lockScroll(true, 'preloader')
     window.scrollTo(0, 0)
   }, [])
 
@@ -51,7 +51,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
         () => {
           finished.current = true
           setDone(true)
-          lockScroll(false)
+          lockScroll(false, 'preloader')
           onDone()
         },
         Math.max(0, MIN_MS - elapsed) + 200,

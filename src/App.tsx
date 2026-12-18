@@ -4,6 +4,7 @@ import { Collection } from './components/Collection'
 import { Cursor } from './components/Cursor'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
+import { Intro } from './components/Intro'
 import { Nav } from './components/Nav'
 import { Preloader } from './components/Preloader'
 import { Specimen, type SpecimenId } from './components/Specimen'
@@ -13,11 +14,14 @@ import { scrollToId, useSmoothScroll } from './lib/scroll'
 
 export default function App() {
   useSmoothScroll()
-  const [ready, setReady] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  const [introDone, setIntroDone] = useState(false)
+  const ready = loaded && introDone
   const [active, setActive] = useState<Buckle | null>(null)
   const [specimen, setSpecimen] = useState<SpecimenId>('flame')
 
-  const onReady = useCallback(() => setReady(true), [])
+  const onLoaded = useCallback(() => setLoaded(true), [])
+  const onIntroDone = useCallback(() => setIntroDone(true), [])
   const close = useCallback(() => setActive(null), [])
 
   const view3D = useCallback((b: Buckle) => {
@@ -28,7 +32,8 @@ export default function App() {
 
   return (
     <>
-      <Preloader onDone={onReady} />
+      <Intro onDone={onIntroDone} />
+      <Preloader onDone={onLoaded} />
       <Cursor />
       <Nav ready={ready} />
       <main>
