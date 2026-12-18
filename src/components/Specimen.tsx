@@ -20,7 +20,7 @@ const ENTRIES: Record<SpecimenId, { buckle: Buckle; finish: Finish }> = {
   chameleon: { buckle: BUCKLES.find((b) => b.slug === 'sleepy-chameleon')!, finish: 'gloss' },
 }
 
-/** Spins a freshly mounted model in from nothing. */
+/** Gives a freshly shown model one smooth full turn as it settles. */
 function Intro({ children }: { children: ReactNode }) {
   const g = useRef<THREE.Group>(null)
   const t = useRef(0)
@@ -28,8 +28,9 @@ function Intro({ children }: { children: ReactNode }) {
     t.current = Math.min(1, t.current + d / 1.2)
     const k = 1 - Math.pow(1 - t.current, 4)
     if (g.current) {
-      g.current.scale.setScalar(0.55 + 0.45 * k)
-      g.current.rotation.y = (1 - k) * -Math.PI * 1.5
+      // starts face-on, so the piece is visible from the very first frame
+      g.current.scale.setScalar(0.72 + 0.28 * k)
+      g.current.rotation.y = (1 - k) * -Math.PI * 2
     }
   })
   return <group ref={g}>{children}</group>
