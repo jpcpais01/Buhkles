@@ -82,7 +82,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
               animate={{ clipPath: 'inset(-20% -20% -20% -20%)', opacity: 1 }}
               transition={{ duration: 1.4, ease: [0.65, 0, 0.35, 1] }}
             >
-              <Mark width="100%" />
+              <Mark width="100%" sheen />
               <span className="preloader__flash" aria-hidden="true" />
             </motion.div>
             <div className="preloader__meta">

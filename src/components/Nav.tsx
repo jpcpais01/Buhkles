@@ -51,7 +51,7 @@ export function Nav({ ready }: { ready: boolean }) {
               go('top')
             }}
           >
-            <Logo size={46} />
+            <Logo size={56} />
           </a>
           <nav className="nav__links" aria-label="Primary">
             {LINKS.map((l) => (

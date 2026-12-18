@@ -52,7 +52,7 @@ export function Waitlist() {
           viewport={{ once: true, margin: '0px 0px -10% 0px' }}
           transition={{ duration: 1.4, ease: EASE }}
         >
-          <Mark width="100%" />
+          <Mark width="100%" sheen />
         </motion.div>
         <Title className="h1" text={'Series 01 drops *soon.*'} />
         <Reveal>

@@ -15,6 +15,7 @@
   --line: rgba(255, 255, 255, 0.08);
   --line-2: rgba(255, 255, 255, 0.16);
 
+  --brand: #0013ed;
   --holo: linear-gradient(
     110deg,
     #4ad8ff 0%,
@@ -367,23 +368,13 @@ ol {
   background-clip: text;
   color: transparent;
 }
-.mark__star {
-  transform-origin: 203px 61px;
-  transform-box: view-box;
+/* the mark is drawn in currentColor so each placement can tune it */
+.mark {
+  color: var(--brand);
+  transition: filter 0.5s var(--ease);
 }
-.nav__logo:hover .mark__star {
-  animation: star-turn 1s var(--ease);
-}
-@keyframes star-turn {
-  from {
-    transform: rotate(0deg) scale(1);
-  }
-  50% {
-    transform: rotate(45deg) scale(1.15);
-  }
-  to {
-    transform: rotate(90deg) scale(1);
-  }
+.nav__logo:hover .mark {
+  filter: drop-shadow(0 0 14px rgba(40, 70, 255, 0.9)) brightness(1.25);
 }
 
 /* ---------- intro film ---------- */
@@ -548,7 +539,7 @@ ol {
   width: 140%;
   aspect-ratio: 2;
   transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(110, 110, 255, 0.28), transparent);
+  background: radial-gradient(closest-side, rgba(0, 40, 255, 0.32), transparent);
   filter: blur(20px);
   animation: glow-in 2s var(--ease) both;
   pointer-events: none;
@@ -564,21 +555,10 @@ ol {
   width: 100%;
   margin-bottom: 44px;
 }
-.preloader__mark .mark__star {
-  animation: star-in 1.3s var(--ease) 0.9s both;
-}
-@keyframes star-in {
-  from {
-    transform: rotate(-180deg) scale(0);
-  }
-  to {
-    transform: rotate(0deg) scale(1);
-  }
-}
 .preloader__flash {
   position: absolute;
-  left: 84.5%;
-  top: 46%;
+  left: 84.9%;
+  top: 52.6%;
   width: 120px;
   height: 120px;
   margin: -60px 0 0 -60px;
@@ -1584,7 +1564,7 @@ ol {
   perspective: 600px;
 }
 .drop__mark svg {
-  filter: drop-shadow(0 24px 60px rgba(110, 120, 255, 0.4));
+  filter: drop-shadow(0 24px 70px rgba(0, 30, 255, 0.55));
 }
 .drop .lead {
   margin-left: auto;
