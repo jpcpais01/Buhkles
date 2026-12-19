@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { BuckleModal } from './components/BuckleModal'
+import { Collab } from './components/Collab'
 import { Collection } from './components/Collection'
 import { Cursor } from './components/Cursor'
 import { Footer } from './components/Footer'
@@ -14,6 +15,9 @@ import { Specimen, type SpecimenId } from './components/Specimen'
 import { Waitlist } from './components/Waitlist'
 import type { Buckle } from './data/buckles'
 import { scrollToId, useSmoothScroll } from './lib/scroll'
+
+/** The Yeat × BUHKEL concept is private: it only appears at /?collab=yeat. */
+const SHOW_COLLAB = new URLSearchParams(window.location.search).get('collab') === 'yeat'
 
 export default function App() {
   useSmoothScroll()
@@ -43,6 +47,7 @@ export default function App() {
       <Cursor />
       <Nav ready={ready} />
       <main>
+        {SHOW_COLLAB && <Collab ready={ready} />}
         <Hero ready={ready} />
         <Lookbook
           onOpen={(b) => {
